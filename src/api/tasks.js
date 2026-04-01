@@ -1,20 +1,25 @@
 // tasks.js
-const express = require('express');
-const router = express.Router();
-
 let tasks = [];
-let taskId = 1;
 
-router.get('/', (req, res) => {
-  res.json(tasks);
-});
+const getAllTasks = () => {
+  return tasks;
+}
 
-router.post('/', (req, res) => {
-  const { title } = req.body;
-  const newTask = { id: taskId, title };
-  tasks.push(newTask);
-  taskId++;
-  res.send('Task added!');
-});
+const addTask = (task) => {
+  tasks.push(task);
+}
 
-module.exports = router;
+const updateTask = (index, newTask) => {
+  tasks[index] = newTask;
+}
+
+const deleteTask = (index) => {
+  tasks.splice(index, 1);
+}
+
+module.exports = {
+  getAllTasks,
+  addTask,
+  updateTask,
+  deleteTask
+};

@@ -1,31 +1,25 @@
 // ToDoList.js
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState } from 'react';
 
 const ToDoList = () => {
   const [tasks, setTasks] = useState([]);
 
-  useEffect(() => {
-    axios.get('/api/tasks')
-      .then(res => {
-        setTasks(res.data);
-      })
-      .catch(err => {
-        console.log(err);
-      });
-  }, []);
-
   return (
     <div>
       <h1>To-Do List</h1>
-      {tasks.map(task => (
-        <div key={task.id}>
-          <p>{task.title}</p>
-          <button>Delete</button>
-        </div>
-      ))}
+      {/* Add task form */}
+      <form>
+        <input type='text' placeholder='Enter task...' />
+        <button type='submit'>Add Task</button>
+      </form>
+      {/* Task list */}
+      <ul>
+        {tasks.map((task, index) => (
+          <li key={index}>{task}</li>
+        ))}
+      </ul>
     </div>
   );
-};
+}
 
 export default ToDoList;
