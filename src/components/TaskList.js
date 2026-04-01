@@ -1,13 +1,14 @@
 // TaskList.js
 import React from 'react';
 
-const TaskList = ({ tasks, deleteTask }) => {
+const TaskList = ({ tasks, onDelete, onUpdate }) => {
   return (
-    <ul className="task-list">
+    <ul>
       {tasks.map(task => (
         <li key={task.id}>
-          {task.title}
-          <button onClick={() => deleteTask(task.id)}>Delete</button>
+          <span>{task.title}</span>
+          <button onClick={() => onUpdate(task.id)}>Update</button>
+          <button onClick={() => onDelete(task.id)}>Delete</button>
         </li>
       ))}
     </ul>
