@@ -1,25 +1,20 @@
 // tasks.js
 let tasks = [];
 
-const getTasks = () => {
-    return tasks;
+const getAllTasks = () => {
+  return tasks;
 };
 
-const addTask = (task) => {
-    tasks.push(task);
+const createTask = (task) => {
+  tasks.push(task);
 };
 
-const updateTask = (index, updatedTask) => {
-    tasks[index] = updatedTask;
+const updateTask = (id, updatedTask) => {
+  tasks = tasks.map(task => task.id === id ? updatedTask : task);
 };
 
-const deleteTask = (index) => {
-    tasks.splice(index, 1);
+const deleteTask = (id) => {
+  tasks = tasks.filter(task => task.id !== id);
 };
 
-module.exports = {
-    getTasks,
-    addTask,
-    updateTask,
-    deleteTask
-};
+export { getAllTasks, createTask, updateTask, deleteTask };
