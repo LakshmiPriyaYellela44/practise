@@ -1,15 +1,20 @@
-// TodoList.js
+// ToDoList Component
 import React, { useState } from 'react';
-import TodoItem from './TodoItem';
 
-const TodoList = ({ todos, deleteTodo, updateTodo }) => {
+const ToDoList = () => {
+  const [tasks, setTasks] = useState([]);
+
+  // Function to add a new task
+  const addTask = (task) => {
+    setTasks([...tasks, task]);
+  };
+
   return (
     <div>
-      {todos.map(todo => (
-        <TodoItem key={todo.id} todo={todo} deleteTodo={deleteTodo} updateTodo={updateTodo} />
-      ))}
+      <h2>To-Do List</h2>
+      {/* Display list of tasks here */}
     </div>
   );
 };
 
-export default TodoList;
+export default ToDoList;

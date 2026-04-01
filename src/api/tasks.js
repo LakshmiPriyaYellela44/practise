@@ -1,20 +1,21 @@
-// tasks.js
+// API functions for managing tasks
+
 let tasks = [];
 
-const getAllTasks = () => {
+export const getAllTasks = () => {
   return tasks;
 };
 
-const createTask = (task) => {
+export const addTask = (task) => {
   tasks.push(task);
 };
 
-const updateTask = (id, updatedTask) => {
-  tasks = tasks.map(task => task.id === id ? updatedTask : task);
+export const updateTask = (id, updatedTask) => {
+  tasks = tasks.map(task =>
+    task.id === id ? { ...task, ...updatedTask } : task
+  );
 };
 
-const deleteTask = (id) => {
+export const deleteTask = (id) => {
   tasks = tasks.filter(task => task.id !== id);
 };
-
-export { getAllTasks, createTask, updateTask, deleteTask };
