@@ -1,7 +1,20 @@
-const tasks = [
-    { id: 1, title: 'Buy groceries' },
-    { id: 2, title: 'Walk the dog' },
-    { id: 3, title: 'Complete assignment' }
-];
+// tasks.js
+const express = require('express');
+const router = express.Router();
 
-export default tasks;
+let tasks = [];
+let taskId = 1;
+
+router.get('/', (req, res) => {
+  res.json(tasks);
+});
+
+router.post('/', (req, res) => {
+  const { title } = req.body;
+  const newTask = { id: taskId, title };
+  tasks.push(newTask);
+  taskId++;
+  res.send('Task added!');
+});
+
+module.exports = router;

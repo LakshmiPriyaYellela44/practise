@@ -1,23 +1,31 @@
-import React, { useState } from 'react';
+// ToDoList.js
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 
-const TodoList = () => {
-    const [tasks, setTasks] = useState([]);
+const ToDoList = () => {
+  const [tasks, setTasks] = useState([]);
 
-    // Function to handle task deletion
-    const deleteTask = (taskId) => {
-        setTasks(tasks.filter(task => task.id !== taskId));
-    };
+  useEffect(() => {
+    axios.get('/api/tasks')
+      .then(res => {
+        setTasks(res.data);
+      })
+      .catch(err => {
+        console.log(err);
+      });
+  }, []);
 
-    return (
-        <div className='todo-list'>
-            {tasks.map(task => (
-                <div key={task.id} className='task'>
-                    <span>{task.title}</span>
-                    <button onClick={() => deleteTask(task.id)}>&times;</button>
-                </div>
-            ))}
+  return (
+    <div>
+      <h1>To-Do List</h1>
+      {tasks.map(task => (
+        <div key={task.id}>
+          <p>{task.title}</p>
+          <button>Delete</button>
         </div>
-    );
+      ))}
+    </div>
+  );
 };
 
-export default TodoList;
+export default ToDoList;
