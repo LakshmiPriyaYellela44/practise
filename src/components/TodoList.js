@@ -1,19 +1,13 @@
 // ToDoList Component
-import React, { useState } from 'react';
+import React from 'react';
 
-const ToDoList = () => {
-  const [tasks, setTasks] = useState([]);
-
-  // Function to add a new task
-  const addTask = (task) => {
-    setTasks([...tasks, task]);
-  };
-
+const ToDoList = ({ tasks, onDeleteTask }) => {
   return (
-    <div>
-      <h2>To-Do List</h2>
-      {/* Display list of tasks here */}
-    </div>
+    <ul>
+      {tasks.map((task) => (
+        <li key={task.id}>{task.title} <button onClick={() => onDeleteTask(task.id)}>Delete</button></li>
+      ))}
+    </ul>
   );
 };
 
