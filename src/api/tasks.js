@@ -1,21 +1,27 @@
-// tasks API
-let tasks = [
-  { id: 1, title: 'Task 1' },
-  { id: 2, title: 'Task 2' },
-  { id: 3, title: 'Task 3' }
-];
+// This file contains API calls for handling tasks
+const baseUrl = 'http://localhost:3001/tasks';
 
-const getTasks = () => {
-  return tasks;
+export const getTasks = async () => {
+  const response = await fetch(baseUrl);
+  const data = await response.json();
+  return data;
 };
 
-const addTask = (title) => {
-  const newTask = { id: tasks.length + 1, title };
-  tasks.push(newTask);
+export const addTask = async (task) => {
+  const response = await fetch(baseUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ text: task })
+  });
+  const data = await response.json();
+  return data;
 };
 
-const deleteTask = (id) => {
-  tasks = tasks.filter(task => task.id !== id);
+export const deleteTask = async (id) => {
+  const response = await fetch(`${baseUrl}/${id}`, {
+    method: 'DELETE'
+  });
+  return response.ok;
 };
-
-export { getTasks, addTask, deleteTask };
