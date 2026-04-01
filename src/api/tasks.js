@@ -1,25 +1,25 @@
 // tasks.js
 let tasks = [];
 
-const getAllTasks = () => {
-  return tasks;
-}
+const getTasks = () => {
+    return tasks;
+};
 
 const addTask = (task) => {
-  tasks.push(task);
-}
+    tasks.push(task);
+};
 
-const updateTask = (index, newTask) => {
-  tasks[index] = newTask;
-}
+const updateTask = (index, updatedTask) => {
+    tasks[index] = updatedTask;
+};
 
 const deleteTask = (index) => {
-  tasks.splice(index, 1);
-}
+    tasks.splice(index, 1);
+};
 
 module.exports = {
-  getAllTasks,
-  addTask,
-  updateTask,
-  deleteTask
+    getTasks,
+    addTask,
+    updateTask,
+    deleteTask
 };
