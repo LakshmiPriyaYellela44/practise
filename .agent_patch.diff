@@ -3,40 +3,60 @@
     "patch": "",
     "new_files": [
         {
-            "path": "src/components/Modal.js",
-            "content": "import React from 'react';
-
-const Modal = ({ isOpen, onClose, children }) => {
-  return (
-    <div className={isOpen ? 'modal open' : 'modal'}>
-      <div className='modal-content'>
-        {children}
-      </div>
-      <button onClick={onClose}>Close</button>
-    </div>
-  );
-};
-
-export default Modal;"
+            "path": "project_name/app/__init__.py",
+            "content": "# Initialize app package"
         },
         {
-            "path": "src/utils/apiHelper.js",
-            "content": "const apiHelper = {
-  fetchData: (url) => {
-    return fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .catch(error => {
-        console.error('There was a problem with your fetch operation:', error);
-      });
-  }
-};
-
-export default apiHelper;"
+            "path": "project_name/app/main.py",
+            "content": "# Main entry point of the application"
+        },
+        {
+            "path": "project_name/app/config/",
+            "content": "# Configuration settings package"
+        },
+        {
+            "path": "project_name/app/modules/",
+            "content": "# Modules package for different functionalities"
+        },
+        {
+            "path": "project_name/app/utils/",
+            "content": "# Utility functions package"
+        },
+        {
+            "path": "project_name/app/services/",
+            "content": "# Services package for external integrations"
+        },
+        {
+            "path": "project_name/app/core/",
+            "content": "# Core package for core functionalities"
+        },
+        {
+            "path": "project_name/tests/",
+            "content": "# Test cases directory"
+        },
+        {
+            "path": "project_name/.env",
+            "content": "# Environment variables file"
+        },
+        {
+            "path": "project_name/.env.example",
+            "content": "# Example environment variables file with placeholders"
+        },
+        {
+            "path": "project_name/requirements.txt",
+            "content": "# Project dependencies file"
+        },
+        {
+            "path": "project_name/README.md",
+            "content": "# Project README file"
+        },
+        {
+            "path": "project_name/.gitignore",
+            "content": "# Git ignore file"
+        },
+        {
+            "path": "project_name/pyproject.toml",
+            "content": "# Python project configuration file"
         }
     ]
 }
