@@ -1,1 +1,1 @@
-import unittest\nfrom app.services.sample_service import sample_service_function\n\nclass TestSampleService(unittest.TestCase):\n    def test_sample_service_function(self):\n        self.assertEqual(sample_service_function(), 'Service function executed')
+import unittest\nfrom app.services.sample_service import sample_function\n\nclass TestSampleService(unittest.TestCase):\n    def test_sample_function(self):\n        result = sample_function()\n        self.assertIn('Utility Function Output with added service functionality', result)

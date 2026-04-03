@@ -1,1 +1,1 @@
-Flask==2.1.2\npython-dotenv==0.20.0\n
+python-dotenv\nflake8\nblack\nisort

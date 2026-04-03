@@ -1,1 +1,1 @@
-def sample_service_function():\n    return 'Service function executed'
+from app.utils.helpers import example_utility_function\n\ndef sample_function():\n    return example_utility_function() + ' with added service functionality'

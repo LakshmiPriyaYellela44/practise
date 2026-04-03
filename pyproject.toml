@@ -1,1 +1,1 @@
-[tool.black]\nline-length = 120\n\n[tool.isort]\nprofile = 'black'\n\n[tool.flake8]\nmax-line-length = 120\nexclude = .env,__pycache__/
+[tool.black]\nline-length = 88\n[tool.flake8]\nmax-line-length = 88\n[tool.isort]\nprofile = 'black'

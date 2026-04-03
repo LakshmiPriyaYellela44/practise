@@ -1,1 +1,1 @@
-def sample_utility_function():\n    return 'This is a sample utility function'
+def example_utility_function():\n    return 'Utility Function Output'
