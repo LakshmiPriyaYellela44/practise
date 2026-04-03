@@ -1,0 +1,1 @@
+import os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\nclass Settings:\n    def __init__(self):\n        self.debug = os.getenv('DEBUG', 'False') == 'True'\n        self.env = os.getenv('ENV', 'development')

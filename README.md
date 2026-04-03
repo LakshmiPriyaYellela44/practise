@@ -1,1 +1,1 @@
-# practise
+# Project Setup\n\n## Installation\nRun `pip install -r requirements.txt` to install dependencies.\n\n## Running the Project\nExecute `python app/main.py` to start the Flask server.\n\n## Environment Variables\nRefer to `.env.example` to setup your `.env` file.\n\n## Project Structure\n- `app/`: Core application files including services, utilities, and configurations.\n- `tests/`: Contains unit tests for application modules.

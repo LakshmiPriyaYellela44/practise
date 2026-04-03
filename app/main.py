@@ -1,0 +1,1 @@
+import os\nfrom config.settings import Settings\nfrom flask import Flask, jsonify\n\napp = Flask(__name__)\nsettings = Settings()\n\n@app.route('/health')\ndef health_check():\n    return jsonify({'status': 'healthy', 'environment': settings.env}), 200\n\nif __name__ == '__main__':\n    app.run(debug=settings.debug, host='0.0.0.0')
