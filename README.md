@@ -1,1 +1,25 @@
-# Project Name\n\nThis project provides a standardized boilerplate for Python backend or script-based projects. It includes environment configuration, structured logging, error handling, and a basic API module.\n\n## Setup Instructions\n1. Clone the repository.\n2. Install dependencies with `pip install -r requirements.txt`.\n3. Copy `.env.example` to `.env` and modify as needed.\n\n## Running the Project\nRun the project using: `python app/main.py`.\n\n## Project Structure\n- `app/`: Application code including modules, services, and core functionality.\n- `tests/`: Contains all unit tests.\n- `.env`: Environment configuration file.\n\n## API Endpoints\n- `/health`: Returns the health status of the application.\n- `/users`: Basic user operations (sample).\n\n## Common Issues\n- Environment variables not set correctly. Ensure `.env` is configured.\n\n## Contributing\nTo contribute, please ensure you adhere to the existing code standards and include tests for new features.
+# API Authentication Module
+
+This module handles JWT-based authentication for API access, ensuring that only authorized requests can interact with the protected routes.
+
+## Setup Instructions
+1. Install dependencies: `pip install flask jwt`
+2. Set your secret key in the `authentication.py` file.
+3. Import and use `token_required` decorator on protected routes.
+
+## Usage
+Use the `generate_token` function to create a token when a user logs in. Protect API routes using the `token_required` decorator, which requires a valid JWT token in the request headers.
+
+## Running the Application
+Run the application using Flask's development server: `flask run`
+
+## API Endpoints
+- `/login`: Authenticate user and return JWT token
+- Protected routes: Use `@token_required` to secure access
+
+## Common Issues
+- Token expiration: Ensure the token expiration time suits your application's needs.
+- Invalid tokens: Handle cases where tokens are invalid or expired gracefully.
+
+## Contributing
+Contributions to improve the authentication mechanisms or any other part of the application are welcome.
