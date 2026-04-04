@@ -1,1 +1,0 @@
-from pydantic import BaseSettings\n\nclass Settings(BaseSettings):\n    HOST: str = '127.0.0.1'\n    PORT: int = 8000\n    DEBUG: bool = False\n\n    class Config:\n        env_file = '.env'\n\nsettings = Settings()
