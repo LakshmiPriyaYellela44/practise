@@ -1,1 +1,1 @@
-# practise
+# Project Setup\n\n## Installation\nRun `pip install -r requirements.txt` to install required packages.\n\n## Running the Application\nExecute `python app/main.py` to start the application.\n\n## Environment Variables\nCopy `.env.example` to `.env` and modify the values accordingly.\n\n## Project Structure\nThis project is structured into several folders for configurations, utilities, services, and tests to maintain modularity and scalability.
