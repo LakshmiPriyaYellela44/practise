@@ -1,0 +1,1 @@
+import logging\nfrom app.core.config import settings\nfrom fastapi import FastAPI\n\nlogger = logging.getLogger(__name__)\n\napp = FastAPI()\n\n@app.get('/health')\ndef health_check():\n    logger.info('Health check accessed')\n    return {'status': 'ok'}\n\nif __name__ == '__main__':\n    logger.info('Starting application')\n    app.run(host=settings.HOST, port=settings.PORT)

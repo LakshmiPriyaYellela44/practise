@@ -1,0 +1,1 @@
+import os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\nDEBUG = os.getenv('DEBUG', 'False') == 'True'\nHOST = os.getenv('HOST', '127.0.0.1')\nPORT = int(os.getenv('PORT', 8000))
