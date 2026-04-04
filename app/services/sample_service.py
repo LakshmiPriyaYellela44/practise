@@ -1,0 +1,1 @@
+from app.utils.helpers import add_numbers\n\ndef sample_function():\n    return add_numbers(5, 3)

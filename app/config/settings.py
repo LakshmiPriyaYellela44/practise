@@ -1,0 +1,1 @@
+import os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\nclass Config:\n    DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 't')\n    SECRET_KEY = os.getenv('SECRET_KEY', 'your_secret_key')
