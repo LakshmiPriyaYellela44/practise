@@ -1,0 +1,1 @@
+import os\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\nCONFIG = {\n    'API_KEY': os.getenv('API_KEY', 'your_api_key_here'),\n    'DATABASE_URL': os.getenv('DATABASE_URL', 'sqlite:///mydb.sqlite')\n}

@@ -1,1 +1,1 @@
-# practise
+# Python Boilerplate\n\nThis is a Python boilerplate project.\n\n## Setup\n1. Install dependencies with `pip install -r requirements.txt`.\n2. Copy `.env.example` to `.env` and set your variables.\n\n## Running the Application\nExecute `python app/main.py` to run the application.

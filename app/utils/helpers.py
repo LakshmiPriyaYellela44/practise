@@ -1,0 +1,1 @@
+from typing import Any\n\ndef validate_data(data: Any) -> bool:\n    """Validates the input data.\n\n    Args:\n        data: Data to validate.\n\n    Returns:\n        True if data is valid, False otherwise.\n    """\n    return bool(data)  # Example validation
