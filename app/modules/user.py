@@ -1,0 +1,1 @@
+from fastapi import APIRouter\n\nrouter = APIRouter(prefix='/users')\n\n@router.get('/')\ndef read_users():\n    return {'users': [{'id': 1, 'name': 'John Doe'}]}

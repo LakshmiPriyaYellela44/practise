@@ -1,0 +1,1 @@
+from fastapi import FastAPI, HTTPException\nfrom app.core.config import settings\nfrom app.modules.user import router as user_router\n\napp = FastAPI()\n\n@app.get('/health')\ndef health_check():\n    return {'status': 'ok'}\n\napp.include_router(user_router)\n\nif __name__ == '__main__':\n    uvicorn.run(app, host=settings.HOST, port=settings.PORT)
